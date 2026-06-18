@@ -18,7 +18,17 @@ Adaptive learning platform for Uganda — accessible via USSD/SMS on any MTN or 
 - **Frontend:** Web dashboard (optional)
 
 ## Setup
+
+### Backend
 ```bash
+cd backend
 npm install
-npm start
+npm start        # or: npm run dev (nodemon)
+```
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
 ```

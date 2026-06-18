@@ -55,14 +55,21 @@ export default function CourseLessons() {
             {activeLesson.materials?.length > 0 && (
               <div className="mt-3">
                 <h2 className="h5">Materials</h2>
-                <ul className="list-group">
-                  {activeLesson.materials.map(m => (
-                    <li key={m.id} className="list-group-item d-flex justify-content-between align-items-center">
-                      {m.file_name}
-                      <a className="btn btn-sm btn-outline-primary" href={`${uploadsBaseUrl}/${m.file_path}`} target="_blank" rel="noopener noreferrer">Download</a>
-                    </li>
-                  ))}
-                </ul>
+                {activeLesson.materials.map(m => {
+                  const url = `${uploadsBaseUrl}/${m.file_path}`;
+                  const isImage = ['png','jpg','jpeg','gif'].includes(m.file_type);
+                  const isPdf = m.file_type === 'pdf';
+                  return (
+                    <div key={m.id} className="mb-3 border rounded p-2">
+                      <div className="d-flex justify-content-between align-items-center mb-2">
+                        <strong>{m.file_name}</strong>
+                        <a className="btn btn-sm btn-outline-primary" href={url} target="_blank" rel="noopener noreferrer">Download</a>
+                      </div>
+                      {isImage && <img src={url} alt={m.file_name} className="img-fluid rounded" style={{ maxHeight: 400 }} />}
+                      {isPdf && <iframe src={url} title={m.file_name} className="w-100 rounded" style={{ height: 500 }} />}
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>

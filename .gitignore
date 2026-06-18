@@ -1,9 +1,11 @@
 node_modules/
+backend/node_modules/
 .env
-uploads/materials/*
-uploads/submissions/*
-!uploads/materials/.gitkeep
-!uploads/submissions/.gitkeep
+backend/.env
+backend/uploads/materials/*
+backend/uploads/submissions/*
+!backend/uploads/materials/.gitkeep
+!backend/uploads/submissions/.gitkeep
 npm-debug.log*
 vite.log
 *.log

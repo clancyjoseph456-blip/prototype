@@ -18,9 +18,10 @@ async function canAccessCourse(user, course) {
 
 async function insertMaterials(lessonId, files = []) {
   for (const file of files) {
+    const relativePath = path.relative(path.join(__dirname, '..'), file.path);
     await db.query(
       'INSERT INTO lesson_materials (lesson_id, file_name, file_path, file_type) VALUES (?, ?, ?, ?)',
-      [lessonId, file.originalname, file.path, path.extname(file.originalname).replace('.', '')]
+      [lessonId, file.originalname, relativePath, path.extname(file.originalname).replace('.', '')]
     );
   }
 }

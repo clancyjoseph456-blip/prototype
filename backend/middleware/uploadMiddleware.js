@@ -1,7 +1,7 @@
 const path = require('path');
 const multer = require('multer');
 
-const allowedExtensions = ['.pdf', '.doc', '.docx', '.ppt', '.pptx', '.png', '.jpg', '.jpeg', '.gif', '.txt'];
+const allowedExtensions = ['.pdf', '.doc', '.docx', '.ppt', '.pptx', '.png', '.jpg', '.jpeg', '.gif', '.txt', '.mp4', '.mp3', '.zip', '.rar', '.7z', '.csv', '.xls', '.xlsx'];
 
 function createStorage(folder) {
   return multer.diskStorage({
@@ -19,7 +19,7 @@ function fileFilter(req, file, cb) {
   return cb(null, true);
 }
 
-const uploadMaterial = multer({ storage: createStorage('materials'), fileFilter, limits: { fileSize: 10 * 1024 * 1024 } });
-const uploadSubmission = multer({ storage: createStorage('submissions'), fileFilter, limits: { fileSize: 10 * 1024 * 1024 } });
+const uploadMaterial = multer({ storage: createStorage('materials'), fileFilter, limits: { fileSize: 50 * 1024 * 1024 } });
+const uploadSubmission = multer({ storage: createStorage('submissions'), fileFilter, limits: { fileSize: 50 * 1024 * 1024 } });
 
 module.exports = { uploadMaterial, uploadSubmission };
